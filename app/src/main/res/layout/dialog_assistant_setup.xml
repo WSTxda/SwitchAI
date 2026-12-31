@@ -41,20 +41,28 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
         app:cardBackgroundColor="?attr/colorSurfaceContainerHighest"
         app:cardCornerRadius="16dp"
+        app:layout_constrainedHeight="true"
+        app:layout_constraintBottom_toTopOf="@id/dialog_button_positive"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/dialog_title">
 
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/dialog_message"
+        <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:maxLines="20"
-            android:padding="12dp"
-            android:textAppearance="?attr/textAppearanceBodyMedium"
-            tools:text="@string/digital_assistant_setup_message" />
+            android:layout_height="match_parent">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/dialog_message"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:maxLines="20"
+                android:padding="12dp"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                tools:text="@string/digital_assistant_setup_message" />
+        </ScrollView>
     </com.google.android.material.card.MaterialCardView>
 
     <com.google.android.material.button.MaterialButton
@@ -62,10 +70,9 @@
         style="@style/Widget.Material3Expressive.Button"
         android:layout_width="fill_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        app:layout_constraintBottom_toTopOf="@id/dialog_button_negative"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/dialog_card_message"
         tools:text="@string/digital_assistant_setup_button" />
 
     <com.google.android.material.button.MaterialButton
@@ -76,6 +83,5 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/dialog_button_positive"
         tools:text="@android:string/cancel" />
 </androidx.constraintlayout.widget.ConstraintLayout>
